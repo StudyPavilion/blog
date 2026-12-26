@@ -1,6 +1,6 @@
 ---
 home: true
-layout: BlogHome
+layout: Blog
 icon: home
 title: 主页
 # heroImage: https://i.postimg.cc/0QWqpS9s/logo.jpg

@@ -2,24 +2,20 @@ import { hopeTheme } from "vuepress-theme-hope";
 import navbar from "./navbar.js";
 // import sidebar from "./sidebar.js";
 // import {zhNavbarConfig } from "./navbar.js";
-import {zhSidebarConfig } from "./sidebar/index.js";
+import { zhSidebarConfig } from "./sidebar/index.js";
 
 
 export default hopeTheme({
   hostname: "https://studypavilion.github.io/blog/",
 
   license: "MIT",
-  
+
   author: {
     name: "学习阁",
     url: "https://space.bilibili.com/636126449?spm_id_from=333.1007.0.0",
   },
 
   favicon: "/favicon.ico",
-
-  iconAssets: [
-    "//at.alicdn.com/t/c/span_4508980_binzyp4qfz4.css",
-  ],
 
   logo: "/logo.jpg",
 
@@ -72,14 +68,90 @@ export default hopeTheme({
 
   // 如果想要实时查看任何改变，启用它。注: 这对更新性能有很大负面影响
   // hotReload: true,
-  
-  // 在这里配置主题提供的插件
-  
-  plugins: {
 
+  // 主题 Markdown 选项
+  markdown: {
+    // 启用提示容器，默认启用
+    hint: true,
+    // 启用 GFM 警告
+    alert: true,
+    // 启用 figure
+    figure: true,
+    // 启用图片懒加载
+    imgLazyload: true,
+    // 启用图片标记
+    imgMark: true,
+    // 启用图片大小
+    imgSize: true,
+    // 启用代码选项卡
+    codeTabs: true,
+    // 启用选项卡
+    tabs: true,
+    // install katex before enabling it
+    math: {
+      type: "katex",
+      // or install mathjax-full before enabling it
+      // type: "mathjax",
+    },
+    align: true,
+    attrs: true,
+    component: true,
+    demo: true,
+    include: true,
+    mark: true,
+    stylize: [
+      {
+        matcher: "Recommended",
+        replacer: ({ tag }) => {
+          if (tag === "em")
+            return {
+              tag: "Badge",
+              attrs: { type: "tip" },
+              content: "Recommended",
+            };
+        },
+      },
+    ],
+    sub: true,
+    sup: true,
+    vPre: true,
+
+    // 在启用之前安装 chart.js
+    // chart: true,
+
+    // 在启用之前安装 echarts
+    // echarts: true,
+
+    // 在启用之前安装 flowchart.ts
+    // flowchart: true,
+
+    // gfm requires mathjax-full to provide tex support
+    // gfm: true,
+
+    // 在启用之前安装 mermaid
+    // mermaid: true,
+
+    // playground: {
+    //   presets: ["ts", "vue"],
+    // },
+
+    // 在启用之前安装 reveal.js
+    // revealjs: {
+    //   plugins: ["highlight", "math", "search", "notes", "zoom"],
+    // },
+
+    // 在启用之前安装 @vue/repl
+    // vuePlayground: true,
+
+    // install sandpack-vue3 before enabling it
+    // sandpack: true,
+  },
+
+  // 在这里配置主题提供的插件
+  plugins: {
     blog: true,
 
-    searchPro: true,
+    slimsearch: true,
 
     copyright: {
       global: true,
@@ -98,38 +170,10 @@ export default hopeTheme({
       categoryId: "DIC_kwDOLOUMTM4CexWE",
     },
 
-    markdownHint: {
-      // 启用提示容器，默认启用
-      hint: true,
-      // 启用 GFM 警告
-      alert: true,
+    // 图标资源（FontAwesome 图标集）
+    icon: {
+      assets: "fontawesome-with-brands",
     },
-
-    markdownImage: ({
-      // 启用 figure
-      figure: true,
-      // 启用图片懒加载
-      lazyload: true,
-      // 启用图片标记
-      mark: true,
-      // 启用图片大小
-      size: true,
-    }),
-
-    markdownTab: {
-      // 启用代码选项卡
-      codeTabs: true,
-      // 启用选项卡
-      tabs: true,
-    },
-
-    markdownMath: {
-    //   // install katex before enabling it
-      type: "katex",
-    //   // or install mathjax-full before enabling it
-    //   type: "mathjax",
-    },
-
 
     // 在启用之前需要安装 @waline/client
     // 警告: 这是一个仅供演示的测试服务器，在生产环境中请自行部署并使用自己的服务器！
@@ -140,83 +184,12 @@ export default hopeTheme({
 
     components: {
       components: [
-        "Badge", 
-        "VPCard", 
-        "PDF",
+        "Badge",
+        "VPCard",
       ],
     },
 
-    // 此处开启了很多功能用于演示，你应仅保留用到的功能。
-    mdEnhance: {
-      // alert: true,
-      align: true,
-      attrs: true,
-      // codetabs: true,
-      component: true,
-      demo: true,
-      // figure: true,
-      // imgLazyload: true,
-      // imgSize: true,
-      include: true,
-      mark: true,
-      stylize: [
-        {
-          matcher: "Recommended",
-          replacer: ({ tag }) => {
-            if (tag === "em")
-              return {
-                tag: "Badge",
-                attrs: { type: "tip" },
-                content: "Recommended",
-              };
-          },
-        },
-      ],
-      sub: true,
-      sup: true,
-      // tabs: true,
-      vPre: true,
-
-      // 在启用之前安装 chart.js
-      // chart: true,
-
-      // insert component easily
-
-      // 在启用之前安装 echarts
-      // echarts: true,
-
-      // 在启用之前安装 flowchart.ts
-      // flowchart: true,
-
-      // gfm requires mathjax-full to provide tex support
-      // gfm: true,
-
-      // 在启用之前安装 katex
-      // katex: true,
-
-      // 在启用之前安装 mathjax-full
-      // mathjax: true,
-
-      // 在启用之前安装 mermaid
-      // mermaid: true,
-
-      // playground: {
-      //   presets: ["ts", "vue"],
-      // },
-
-      // 在启用之前安装 reveal.js
-      // revealJs: {
-      //   plugins: ["highlight", "math", "search", "notes", "zoom"],
-      // },
-
-      // 在启用之前安装 @vue/repl
-      // vuePlayground: true,
-
-      // install sandpack-vue3 before enabling it
-      // sandpack: true,
-    },
-
-    // 如果你需要 PWA。安装 vuepress-plugin-pwa2 并取消下方注释
+    // 如果你需要 PWA。安装 @vuepress/plugin-pwa 并取消下方注释
     // pwa: {
     //   favicon: "/favicon.ico",
     //   cacheHTML: true,
@@ -247,11 +220,13 @@ export default hopeTheme({
     //       {
     //         src: "/assets/icon/chrome-512.png",
     //         sizes: "512x512",
+    //         purpose: "maskable",
     //         type: "image/png",
     //       },
     //       {
     //         src: "/assets/icon/chrome-192.png",
     //         sizes: "192x192",
+    //         purpose: "maskable",
     //         type: "image/png",
     //       },
     //     ],

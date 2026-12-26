@@ -241,7 +241,7 @@ tag:
 
 ### 4.3 示例：
 
- :::normal-demo 演示
+:::normal-demo 演示
 
 ```html
 <!DOCTYPE html>

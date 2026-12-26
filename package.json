@@ -11,15 +11,15 @@
     "docs:update-package": "pnpm dlx vp-update"
   },
   "devDependencies": {
-    "@vuepress/bundler-vite": "2.0.0-rc.18",
-    "@waline/client": "^3.3.2",
-    "katex": "^0.16.11",
-    "sass-embedded": "^1.80.5",
-    "vue": "^3.5.12",
-    "vuepress": "2.0.0-rc.18",
-    "vuepress-plugin-components": "2.0.0-rc.59",
-    "vuepress-plugin-search-pro": "2.0.0-rc.59",
-    "vuepress-theme-hope": "2.0.0-rc.59"
+    "@vuepress/bundler-vite": "2.0.0-rc.33",
+    "@vuepress/plugin-slimsearch": "2.0.0-rc.144",
+    "@waline/client": "^3.16.2",
+    "katex": "^0.19.1",
+    "sass-embedded": "^1.108.2",
+    "vue": "^3.5.47",
+    "vuepress": "2.0.0-rc.33",
+    "vuepress-plugin-components": "2.0.0-rc.112",
+    "vuepress-theme-hope": "2.0.0-rc.112"
   },
   "dependencies": {
     "@docsearch/js": "^3.6.2"
